@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101b20">
+  <meta name="description" content="Eldoria – fantasy 3D RPG prototype">
+  <title>ELDORIA — Prvá výprava</title>
+  <link rel="stylesheet" href="./style.css?v=0.1.0">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="loading">Načítavam Eldoriu…</div>
+
+  <header class="topbar">
+    <div class="brand">✦ ELDORIA <small>PROTOTYP 0.1.0</small></div>
+    <div class="top-actions">
+      <button id="inventoryBtn" class="ui-btn">🎒 <span>Inventár</span></button>
+      <button id="saveBtn" class="ui-btn">💾 <span>Uložiť</span></button>
+    </div>
+  </header>
+
+  <section class="quest-panel">
+    <div class="eyebrow">PRVÁ VÝPRAVA</div>
+    <strong>Nájdi magické kryštály</strong>
+    <div id="questText">Zozbierané kryštály: 0 / 5</div>
+    <div class="progress"><div id="progressFill"></div></div>
+  </section>
+
+  <div class="status-panel">
+    <div>❤ <span id="healthText">100</span></div>
+    <div>☀ <span id="timeText">Deň</span></div>
+    <div>✦ <span id="crystalText">0</span></div>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <section id="inventory" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="closeInventory">✕</button>
+      <div class="eyebrow">DOBRODRUHOV VÝSTROJ</div>
+      <h2>Inventár</h2>
+      <div class="inventory-row"><span>🔮 Magický kryštál</span><strong id="invCrystals">0</strong></div>
+      <div class="inventory-row"><span>🪵 Drevo</span><strong id="invWood">0</strong></div>
+      <div class="inventory-row"><span>🪨 Kameň</span><strong id="invStone">0</strong></div>
+      <p class="hint">Zbieraj svietiace kryštály v lese. Materiály využiješ pri stavbe.</p>
+    </div>
+  </section>
+
+  <section id="buildPanel" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="closeBuild">✕</button>
+      <div class="eyebrow">STAVITEĽSKÝ REŽIM</div>
+      <h2>Malý prístrešok</h2>
+      <p>Postav si jednoduchý prístrešok. Potrebuješ 2 drevá a 1 kameň.</p>
+      <button id="confirmBuild" class="primary-btn">Postaviť prístrešok</button>
+    </div>
+  </section>
+
+  <div class="mobile-controls">
+    <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+    <div class="right-controls">
+      <button id="buildBtn" class="action-btn build">🏠<small>Stavať</small></button>
+      <button id="attackBtn" class="action-btn attack">✨<small>Mágia</small></button>
+      <button id="jumpBtn" class="action-btn jump">↑<small>Skok</small></button>
+    </div>
+  </div>
+
+  <div class="desktop-help">WASD / šípky – pohyb · Medzerník – skok · J – mágia · B – stavanie · I – inventár</div>
+
+  <script type="module" src="./game.js?v=0.1.0"></script>
+</body>
+</html>
